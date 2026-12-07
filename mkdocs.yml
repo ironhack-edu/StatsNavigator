@@ -1,5 +1,7 @@
 site_name: Ironhack Statistical Test Navigator
 site_description: Interactive guide for choosing and applying statistical methods
+site_url: https://ironhack-edu.github.io/StatsNavigator/
+repo_url: https://github.com/ironhack-edu/StatsNavigator
 
 theme:
   name: material
