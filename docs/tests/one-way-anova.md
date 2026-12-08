@@ -2,9 +2,15 @@
 title: One-way ANOVA
 ---
 
+[**← Back to statistical method navigator**](../index.md)
+
 # One-way ANOVA
 
-← [Back to statistical method navigator](../index.md)
+**Level:** Intermediate  
+**Test family:** Parametric  
+**Outcome variable:** Numerical  
+**Group structure:** Three or more independent groups defined by the levels of one categorical factor  
+**Primary estimand:** Differences among population means  
 
 ---
 
@@ -25,8 +31,6 @@ flowchart TD
 
 ---
 
-# One-way ANOVA
-
 ## Quick answer
 
 Use a **One-way ANOVA** (Analysis of Variance) when you want to determine whether the means of **three or more independent groups** differ significantly.
@@ -41,7 +45,7 @@ Rather than comparing groups two at a time, One-way ANOVA evaluates all groups s
 
 ---
 
-# Research question
+## Research question
 
 A One-way ANOVA answers questions such as:
 
@@ -59,7 +63,7 @@ If the ANOVA is statistically significant, a **post-hoc test** (such as Tukey's 
 
 ---
 
-# When should I use a One-way ANOVA?
+## When should I use a One-way ANOVA?
 
 Use this method when:
 
@@ -79,7 +83,7 @@ Examples:
 
 ---
 
-# Decision checklist
+## Decision checklist
 
 Use a One-way ANOVA if all the following are true:
 
@@ -93,7 +97,7 @@ If only two groups are compared, a t-test is generally more appropriate.
 
 ---
 
-# Conceptual idea
+## Conceptual idea
 
 Suppose three teaching methods are tested.
 
@@ -120,7 +124,7 @@ If the variability between groups is much larger than the variability within gro
 
 ---
 
-# Understanding the factor
+## Understanding the factor
 
 A **factor** is a categorical variable whose influence on a numerical response is being studied.
 
@@ -146,7 +150,7 @@ contains one factor with three levels.
 
 ---
 
-# Notation
+## Notation
 
 Suppose there are
 
@@ -161,7 +165,7 @@ Let
 
 ---
 
-# Hypotheses
+## Hypotheses
 
 The null hypothesis states that every population mean is equal.
 
@@ -181,7 +185,7 @@ Notice that the alternative hypothesis does **not** specify which group differs.
 
 ---
 
-# Test statistic
+## Test statistic
 
 One-way ANOVA compares
 
@@ -225,11 +229,11 @@ N-k
 
 ---
 
-# Assumptions
+## Assumptions
 
 One-way ANOVA relies on several assumptions.
 
-## 1. Independent observations
+### 1. Independent observations
 
 Observations must be independent both within and between groups.
 
@@ -243,7 +247,7 @@ For example,
 
 ---
 
-## 2. Quantitative response variable
+### 2. Quantitative response variable
 
 The response variable should be continuous or approximately continuous.
 
@@ -256,7 +260,7 @@ Examples include:
 
 ---
 
-## 3. Approximate normality
+### 3. Approximate normality
 
 The response variable should be approximately normally distributed **within each group**.
 
@@ -270,7 +274,7 @@ Normality can be assessed using:
 
 ---
 
-## 4. Homogeneity of variances
+### 4. Homogeneity of variances
 
 The population variances should be approximately equal across groups.
 
@@ -281,27 +285,27 @@ This assumption can be assessed using:
 
 ---
 
-# What if the assumptions are violated?
+## What if the assumptions are violated?
 
-## Mild departures from normality
+### Mild departures from normality
 
 ANOVA is generally robust when group sizes are moderate and reasonably balanced.
 
 ---
 
-## Unequal variances
+### Unequal variances
 
 If variances differ substantially, consider **Welch's ANOVA**, which does not assume equal variances.
 
 ---
 
-## Severe non-normality
+### Severe non-normality
 
 If assumptions are seriously violated, a non-parametric alternative such as the **Kruskal–Wallis test** may be more appropriate.
 
 ---
 
-## Significant ANOVA result
+### Significant ANOVA result
 
 A significant ANOVA indicates that **at least one group differs**, but it does **not** identify which groups are different.
 
@@ -309,7 +313,7 @@ To determine this, perform a suitable post-hoc multiple comparison procedure, su
 
 ---
 
-# Python implementation
+## Python implementation
 
 SciPy provides the function `f_oneway()` for performing a One-way ANOVA.
 
@@ -333,7 +337,7 @@ The returned object contains:
 
 ---
 
-# Worked example
+## Worked example
 
 Suppose three teaching methods are evaluated using students' exam scores.
 
@@ -388,7 +392,7 @@ There is evidence that at least one teaching method produces a different average
 
 ---
 
-# Visualising the data
+## Visualising the data
 
 Before performing ANOVA, visualise each group.
 
@@ -414,7 +418,7 @@ Boxplots are particularly useful because they display:
 
 ---
 
-# Interpretation
+## Interpretation
 
 A statistically significant ANOVA indicates that **not all population means are equal**.
 
@@ -426,7 +430,7 @@ To answer that question, perform a post-hoc multiple comparison procedure.
 
 ---
 
-# Post-hoc tests
+## Post-hoc tests
 
 The most common post-hoc procedure is **Tukey's Honestly Significant Difference (HSD)** test.
 
@@ -460,7 +464,7 @@ The output identifies which pairs of group means differ significantly while cont
 
 ---
 
-# Effect size
+## Effect size
 
 Statistical significance alone does not indicate the magnitude of the observed differences.
 
@@ -487,7 +491,7 @@ Interpretation (rough guidelines):
 
 ---
 
-# Omega squared
+## Omega squared
 
 Eta squared tends to overestimate the true population effect.
 
@@ -507,7 +511,7 @@ Whenever possible, report **ω²** alongside the ANOVA results.
 
 ---
 
-# Practical significance
+## Practical significance
 
 Suppose an ANOVA produces
 
@@ -538,7 +542,7 @@ Always distinguish
 
 ---
 
-# Complete reusable implementation
+## Complete reusable implementation
 
 ```python
 from scipy.stats import f_oneway
@@ -583,7 +587,7 @@ print(results)
 
 ---
 
-# Reporting template
+## Reporting template
 
 A typical report could read:
 
@@ -591,9 +595,9 @@ A typical report could read:
 
 ---
 
-# Common mistakes
+## Common mistakes
 
-## Performing multiple t-tests
+### Performing multiple t-tests
 
 Running several independent t-tests inflates the probability of committing a Type I error.
 
@@ -601,7 +605,7 @@ One-way ANOVA should be used instead.
 
 ---
 
-## Ignoring the assumptions
+### Ignoring the assumptions
 
 Always assess
 
@@ -611,7 +615,7 @@ Always assess
 
 ---
 
-## Forgetting the post-hoc analysis
+### Forgetting the post-hoc analysis
 
 A significant ANOVA does not indicate which groups differ.
 
@@ -619,7 +623,7 @@ A suitable post-hoc procedure is required.
 
 ---
 
-## Reporting only the p-value
+### Reporting only the p-value
 
 Always report:
 
@@ -631,7 +635,7 @@ Always report:
 
 ---
 
-# Comparison with related methods
+## Comparison with related methods
 
 | Situation | Recommended method |
 |-----------|-------------------|
@@ -644,7 +648,7 @@ Always report:
 
 ---
 
-# Final decision rule
+## Final decision rule
 
 Use a **One-way ANOVA** when:
 
@@ -660,7 +664,7 @@ perform an appropriate post-hoc multiple comparison test.
 
 ---
 
-# Related methods
+## Related methods
 
 - Welch's t-test
 - Student's t-test
@@ -672,10 +676,14 @@ perform an appropriate post-hoc multiple comparison test.
 
 ---
 
-# References
+## References
 
 - Fisher, R. A. (1925). *Statistical Methods for Research Workers*. Oliver & Boyd.
 - Montgomery, D. C. (2020). *Design and Analysis of Experiments* (10th ed.). Wiley.
 - Field, A. (2018). *Discovering Statistics Using IBM SPSS Statistics* (5th ed.). Sage.
 - SciPy Developers. *scipy.stats.f_oneway*. https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.f_oneway.html
 - Statsmodels Developers. *statsmodels.stats.multicomp.pairwise_tukeyhsd*. https://www.statsmodels.org/
+
+---
+
+[**← Back to statistical method navigator**](../index.md)

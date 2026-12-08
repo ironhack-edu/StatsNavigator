@@ -1,6 +1,12 @@
+[**← Back to statistical method navigator**](../index.md)
+
 # Paired t-test
 
-[← Return to the statistical test navigator](../index.md)
+**Level:** Beginner  
+**Test family:** Parametric  
+**Outcome variable:** Numerical  
+**Group structure:** Two paired samples  
+**Primary estimand:** Population mean of the paired differences  
 
 <div class="decision-path">
 
@@ -1318,4 +1324,4 @@ The pairing must have a substantive meaning.
 
 ---
 
-[← Return to the statistical test navigator](../index.md)
+[**← Back to statistical method navigator**](../index.md)

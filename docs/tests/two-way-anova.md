@@ -2,9 +2,15 @@
 title: Two-way ANOVA
 ---
 
+[**← Back to statistical method navigator**](../index.md)
+
 # Two-way ANOVA
 
-← [Back to statistical method navigator](../index.md)
+**Level:** Intermediate  
+**Test family:** Parametric  
+**Outcome variable:** Numerical  
+**Group structure:** Independent groups defined by combinations of the levels of two categorical factors  
+**Primary estimand:** Main effects and interaction effects on population means  
 
 ---
 
@@ -24,8 +30,6 @@ flowchart TD
 ```
 
 ---
-
-# Two-way ANOVA
 
 ## Quick answer
 
@@ -47,7 +51,7 @@ The last question is known as an **interaction effect**, and it is the main reas
 
 ---
 
-# Research question
+## Research question
 
 A Two-way ANOVA answers questions such as:
 
@@ -63,7 +67,7 @@ Unlike the One-way ANOVA, this method can distinguish whether each factor has an
 
 ---
 
-# When should I use a Two-way ANOVA?
+## When should I use a Two-way ANOVA?
 
 Use this method when:
 
@@ -83,7 +87,7 @@ Examples:
 
 ---
 
-# Decision checklist
+## Decision checklist
 
 Use a Two-way ANOVA if all the following are true:
 
@@ -97,7 +101,7 @@ If only one categorical factor is present, use a **One-way ANOVA** instead.
 
 ---
 
-# Conceptual idea
+## Conceptual idea
 
 Suppose a university studies student performance.
 
@@ -120,7 +124,7 @@ The third concerns the **interaction** between the two factors.
 
 ---
 
-# Understanding factors
+## Understanding factors
 
 A factor is a categorical explanatory variable.
 
@@ -145,7 +149,7 @@ Every observation belongs to exactly one level of each factor.
 
 ---
 
-# Main effects
+## Main effects
 
 A **main effect** measures the influence of one factor while averaging over the levels of the other factor.
 
@@ -169,7 +173,7 @@ These two questions are analysed independently.
 
 ---
 
-# Interaction effect
+## Interaction effect
 
 The interaction is the defining feature of a Two-way ANOVA.
 
@@ -195,7 +199,7 @@ this important relationship would remain hidden.
 
 ---
 
-# Notation
+## Notation
 
 Suppose
 
@@ -218,11 +222,11 @@ The collection of all combinations is called a **factorial design**.
 
 ---
 
-# Hypotheses
+## Hypotheses
 
 A Two-way ANOVA simultaneously evaluates three hypotheses.
 
-## Main effect of Factor A
+### Main effect of Factor A
 
 \[
 H_0:
@@ -231,7 +235,7 @@ H_0:
 
 ---
 
-## Main effect of Factor B
+### Main effect of Factor B
 
 \[
 H_0:
@@ -240,7 +244,7 @@ H_0:
 
 ---
 
-## Interaction
+### Interaction
 
 \[
 H_0:
@@ -258,7 +262,7 @@ a Two-way ANOVA reports three statistical tests rather than one.
 
 ---
 
-# Partitioning the variability
+## Partitioning the variability
 
 The total variability of the response variable is decomposed into four components:
 
@@ -271,11 +275,11 @@ The F statistic is computed separately for each source of variation.
 
 ---
 
-# Assumptions
+## Assumptions
 
 Two-way ANOVA relies on the same assumptions as One-way ANOVA.
 
-## 1. Independent observations
+### 1. Independent observations
 
 Observations must be independent.
 
@@ -289,7 +293,7 @@ Examples:
 
 ---
 
-## 2. Quantitative response variable
+### 2. Quantitative response variable
 
 The response variable should be continuous or approximately continuous.
 
@@ -302,7 +306,7 @@ Examples include:
 
 ---
 
-## 3. Approximate normality
+### 3. Approximate normality
 
 The response variable should be approximately normally distributed within each combination of factor levels.
 
@@ -314,7 +318,7 @@ Normality can be evaluated using:
 
 ---
 
-## 4. Homogeneity of variances
+### 4. Homogeneity of variances
 
 Population variances should be approximately equal across all groups.
 
@@ -325,15 +329,15 @@ This assumption can be assessed using:
 
 ---
 
-# What if the assumptions are violated?
+## What if the assumptions are violated?
 
-## Mild departures from normality
+### Mild departures from normality
 
 Two-way ANOVA is generally robust when sample sizes are reasonably large and balanced.
 
 ---
 
-## Unequal variances
+### Unequal variances
 
 Large differences in variances may invalidate the classical F tests.
 
@@ -341,7 +345,7 @@ Alternative modelling approaches or robust ANOVA procedures may be preferable.
 
 ---
 
-## Severe non-normality
+### Severe non-normality
 
 If assumptions are seriously violated,
 
@@ -349,7 +353,7 @@ consider suitable non-parametric or permutation-based methods.
 
 ---
 
-## Significant interaction
+### Significant interaction
 
 When the interaction is statistically significant,
 
@@ -359,7 +363,7 @@ because the effect of one factor changes according to the level of the other fac
 
 ---
 
-# Python implementation
+## Python implementation
 
 Python provides several ways to perform a Two-way ANOVA.
 
@@ -378,7 +382,7 @@ A linear model is then fitted using a formula.
 
 ---
 
-# Worked example
+## Worked example
 
 Suppose a university investigates whether exam scores depend on
 
@@ -424,7 +428,7 @@ data = pd.DataFrame({
 
 ---
 
-# Fitting the model
+## Fitting the model
 
 The Two-way ANOVA is a particular case of a **linear model**.
 
@@ -509,7 +513,7 @@ Consequently, the model simultaneously estimates
 
 ---
 
-# How categorical factors are represented
+## How categorical factors are represented
 
 Unlike a linear regression,
 
@@ -571,7 +575,7 @@ a Two-way ANOVA can be viewed as a linear regression model whose predictors happ
 
 ---
 
-# Effect size
+## Effect size
 
 Statistical significance indicates whether an effect is likely to exist.
 
@@ -587,7 +591,7 @@ One of the most common measures is **partial eta squared**.
 
 ---
 
-# Partial eta squared
+## Partial eta squared
 
 For each effect,
 
@@ -625,7 +629,7 @@ These thresholds should always be interpreted within the scientific context.
 
 ---
 
-# Practical significance
+## Practical significance
 
 Suppose the ANOVA table reports
 
@@ -660,7 +664,7 @@ Reporting both statistical significance and effect size provides a much more inf
 
 ---
 
-# Complete reusable implementation
+## Complete reusable implementation
 
 ```python
 import pandas as pd
@@ -728,7 +732,7 @@ print(results)
 
 ---
 
-# Reporting template
+## Reporting template
 
 A typical report might read:
 
@@ -740,9 +744,9 @@ also report an appropriate effect size.
 
 ---
 
-# Common mistakes
+## Common mistakes
 
-## Ignoring the interaction
+### Ignoring the interaction
 
 This is probably the most frequent mistake.
 
@@ -752,7 +756,7 @@ Always examine the interaction first.
 
 ---
 
-## Treating factors as numerical variables
+### Treating factors as numerical variables
 
 Categorical predictors should always be specified as categorical variables.
 
@@ -766,7 +770,7 @@ rather than the raw variable name.
 
 ---
 
-## Forgetting the reference level
+### Forgetting the reference level
 
 Categorical variables are internally encoded using dummy variables.
 
@@ -776,7 +780,7 @@ Understanding this encoding helps interpret the estimated coefficients correctly
 
 ---
 
-## Unbalanced experimental designs
+### Unbalanced experimental designs
 
 Unequal sample sizes do not invalidate a Two-way ANOVA,
 
@@ -788,7 +792,7 @@ Researchers should choose the appropriate type according to the experimental des
 
 ---
 
-## Interpreting significant main effects when the interaction is significant
+### Interpreting significant main effects when the interaction is significant
 
 A statistically significant interaction changes the interpretation of the entire model.
 
@@ -796,7 +800,7 @@ Simple effects and interaction plots should usually be examined before discussin
 
 ---
 
-# Comparison with related methods
+## Comparison with related methods
 
 | Situation | Recommended method |
 |-----------|-------------------|
@@ -810,7 +814,7 @@ Simple effects and interaction plots should usually be examined before discussin
 
 ---
 
-# Final decision rule
+## Final decision rule
 
 Use a **Two-way ANOVA** when
 
@@ -826,7 +830,7 @@ Only if the interaction is not statistically significant should the main effects
 
 ---
 
-# Related methods
+## Related methods
 
 - One-way ANOVA
 - Welch's ANOVA
@@ -837,10 +841,14 @@ Only if the interaction is not statistically significant should the main effects
 
 ---
 
-# References
+## References
 
 - Fisher, R. A. (1925). *Statistical Methods for Research Workers*. Oliver & Boyd.
 - Montgomery, D. C. (2020). *Design and Analysis of Experiments* (10th ed.). Wiley.
 - Kutner, M. H., Nachtsheim, C. J., Neter, J., & Li, W. (2005). *Applied Linear Statistical Models* (5th ed.). McGraw-Hill.
 - Rutherford, A. (2011). *ANOVA and ANCOVA: A GLM Approach* (2nd ed.). Wiley.
 - Statsmodels Developers. *statsmodels.stats.anova.anova_lm*. https://www.statsmodels.org/
+
+---
+
+[**← Back to statistical method navigator**](../index.md)

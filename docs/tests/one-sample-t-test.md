@@ -2,9 +2,15 @@
 title: One-sample t-test
 ---
 
+[**← Back to statistical method navigator**](../index.md)
+
 # One-sample t-test
 
-← [Back to statistical method navigator](../index.md)
+**Level:** Beginner  
+**Test family:** Parametric  
+**Outcome variable:** Numerical  
+**Group structure:** One sample  
+**Primary estimand:** Difference between a population mean and a reference value  
 
 ---
 
@@ -25,8 +31,6 @@ flowchart TD
 
 ---
 
-# One-sample t-test
-
 ## Quick answer
 
 Use a **one-sample t-test** when you want to determine whether the mean of a single sample differs significantly from a known, theoretical or target value.
@@ -42,7 +46,7 @@ The one-sample t-test compares the observed sample mean with a reference value w
 
 ---
 
-# Research question
+## Research question
 
 The one-sample t-test answers questions such as:
 
@@ -56,7 +60,7 @@ Examples:
 
 ---
 
-# When should I use a one-sample t-test?
+## When should I use a one-sample t-test?
 
 Use this test when:
 
@@ -77,7 +81,7 @@ Examples include:
 
 ---
 
-# Decision checklist
+## Decision checklist
 
 Use a one-sample t-test if all the following are true:
 
@@ -91,7 +95,7 @@ Otherwise consider another method.
 
 ---
 
-# Conceptual idea
+## Conceptual idea
 
 Suppose a company claims that a package contains **500 g** of product.
 
@@ -113,7 +117,7 @@ against
 
 ---
 
-# Notation
+## Notation
 
 Let
 
@@ -132,7 +136,7 @@ is the value specified under the null hypothesis.
 
 ---
 
-# Hypotheses
+## Hypotheses
 
 For a two-sided test,
 
@@ -160,7 +164,7 @@ H_1:\mu<\mu_0
 
 ---
 
-# Test statistic
+## Test statistic
 
 The test statistic is
 
@@ -191,11 +195,11 @@ degrees of freedom.
 
 ---
 
-# Assumptions
+## Assumptions
 
 The one-sample t-test relies on several assumptions.
 
-## 1. Independent observations
+### 1. Independent observations
 
 Measurements must be independent.
 
@@ -209,7 +213,7 @@ For example,
 
 ---
 
-## 2. Quantitative variable
+### 2. Quantitative variable
 
 The response variable should be continuous or approximately continuous.
 
@@ -222,7 +226,7 @@ Examples:
 
 ---
 
-## 3. Approximate normality
+### 3. Approximate normality
 
 The test assumes that the underlying population is approximately normally distributed.
 
@@ -238,7 +242,7 @@ Normality can be evaluated using:
 
 ---
 
-## 4. No extreme outliers
+### 4. No extreme outliers
 
 Large outliers can substantially affect
 
@@ -250,21 +254,21 @@ Always inspect the data before performing the test.
 
 ---
 
-# What if the assumptions are violated?
+## What if the assumptions are violated?
 
-## Mild departures from normality
+### Mild departures from normality
 
 The one-sample t-test is generally robust, especially for moderate or large sample sizes.
 
 ---
 
-## Severe non-normality
+### Severe non-normality
 
 If the sample is very small and strongly non-normal, consider a non-parametric alternative such as the **Wilcoxon signed-rank test**.
 
 ---
 
-## Extreme outliers
+### Extreme outliers
 
 Investigate whether they result from
 
@@ -278,7 +282,7 @@ If outliers represent the population of interest, robust statistical methods may
 
 ---
 
-# Python implementation
+## Python implementation
 
 SciPy provides the function `ttest_1samp()` for performing a one-sample t-test.
 
@@ -311,7 +315,7 @@ to compute the confidence interval for the population mean.
 
 ---
 
-# Worked example
+## Worked example
 
 Suppose a manufacturer claims that batteries last **10 hours** on average.
 
@@ -368,7 +372,7 @@ The observed average is compatible with the manufacturer's claim.
 
 ---
 
-# Visualising the data
+## Visualising the data
 
 Before performing the test, visualise the observations.
 
@@ -387,7 +391,7 @@ These help identify:
 
 ---
 
-# Interpretation
+## Interpretation
 
 A statistically significant result means that the population mean is unlikely to equal the hypothesised value.
 
@@ -402,7 +406,7 @@ Always report:
 
 ---
 
-# Confidence interval
+## Confidence interval
 
 The confidence interval estimates the plausible range for the true population mean.
 
@@ -430,7 +434,7 @@ Notice that if the hypothesised value lies inside the confidence interval, the c
 
 ---
 
-# Effect size
+## Effect size
 
 Statistical significance depends strongly on sample size.
 
@@ -457,7 +461,7 @@ Interpretation should always consider the scientific or practical context.
 
 ---
 
-# Practical significance
+## Practical significance
 
 Suppose a sample of 5,000 observations shows that
 
@@ -486,7 +490,7 @@ Always distinguish:
 
 ---
 
-# Complete reusable implementation
+## Complete reusable implementation
 
 ```python
 from scipy.stats import ttest_1samp
@@ -546,7 +550,7 @@ print(results)
 
 ---
 
-# Reporting template
+## Reporting template
 
 A typical report could read:
 
@@ -554,9 +558,9 @@ A typical report could read:
 
 ---
 
-# Common mistakes
+## Common mistakes
 
-## Comparing two groups
+### Comparing two groups
 
 The one-sample t-test compares a sample against a fixed value.
 
@@ -567,7 +571,7 @@ If you have two groups, use:
 
 ---
 
-## Ignoring outliers
+### Ignoring outliers
 
 Outliers may strongly affect
 
@@ -579,7 +583,7 @@ Always inspect the data first.
 
 ---
 
-## Confusing statistical and practical significance
+### Confusing statistical and practical significance
 
 A tiny difference may become statistically significant with a sufficiently large sample.
 
@@ -587,7 +591,7 @@ Always report an effect size.
 
 ---
 
-## Using ordinal data
+### Using ordinal data
 
 The one-sample t-test assumes numerical measurements.
 
@@ -595,7 +599,7 @@ Ordinal scales with only a few categories may require different methods.
 
 ---
 
-# Comparison with related methods
+## Comparison with related methods
 
 | Situation | Recommended method |
 |-----------|-------------------|
@@ -607,7 +611,7 @@ Ordinal scales with only a few categories may require different methods.
 
 ---
 
-# Final decision rule
+## Final decision rule
 
 Use a **one-sample t-test** when:
 
@@ -621,7 +625,7 @@ Otherwise consider another statistical method.
 
 ---
 
-# Related methods
+## Related methods
 
 - Welch's t-test
 - Student's t-test
@@ -631,10 +635,14 @@ Otherwise consider another statistical method.
 
 ---
 
-# References
+## References
 
 - Student. (1908). *The probable error of a mean*. Biometrika, 6(1), 1–25.
 - Welch, B. L. (1947). *The generalization of Student's problem when several different population variances are involved*. Biometrika, 34(1–2), 28–35.
 - SciPy Developers. *scipy.stats.ttest_1samp*. https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ttest_1samp.html
 - Field, A. (2018). *Discovering Statistics Using IBM SPSS Statistics* (5th ed.). Sage.
 - Montgomery, D. C., & Runger, G. C. (2018). *Applied Statistics and Probability for Engineers* (7th ed.). Wiley.
+
+---
+
+[**← Back to statistical method navigator**](../index.md)
