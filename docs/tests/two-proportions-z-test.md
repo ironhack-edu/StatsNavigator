@@ -2,9 +2,15 @@
 title: Two-proportions z-test
 ---
 
+[**← Back to statistical method navigator**](../index.md)
+
 # Two-proportions z-test
 
-← [Back to statistical method navigator](../index.md)
+**Level:** Beginner  
+**Test family:** Parametric  
+**Outcome variable:** Binary categorical  
+**Group structure:** Two independent groups  
+**Primary estimand:** Difference between two population proportions  
 
 ---
 
@@ -603,7 +609,7 @@ If the objective is to compare groups while adjusting for age, country, device t
 
 ---
 
-# Python implementation
+## Python implementation
 
 The implementation requires:
 
@@ -649,7 +655,7 @@ alternatives.
 
 ---
 
-# Manual calculation of the classical z-statistic
+## Manual calculation of the classical z-statistic
 
 It is useful to reproduce the calculation manually before relying on a
 library implementation.
@@ -781,7 +787,7 @@ proportions_ztest(
 
 ---
 
-# Worked example
+## Worked example
 
 Suppose an A/B experiment produced the following results:
 
@@ -844,7 +850,7 @@ The Test group therefore has an observed completion rate approximately
 
 ---
 
-# Interpretation of the equality test
+## Interpretation of the equality test
 
 For the two-sided hypotheses:
 
@@ -879,7 +885,7 @@ its confidence interval.
 
 ---
 
-# Testing against a non-zero threshold
+## Testing against a non-zero threshold
 
 Sometimes the research question is not whether the difference is merely
 different from zero.
@@ -897,7 +903,7 @@ the completion rate by more than three percentage points:
 \delta=0.03
 \]
 
-## Superiority above a threshold
+### Superiority above a threshold
 
 To test whether group 1 exceeds group 2 by more than \(\delta\):
 
@@ -974,7 +980,7 @@ produce different results. :contentReference[oaicite:1]{index=1}
 
 ---
 
-## Testing whether the difference is below a threshold
+### Testing whether the difference is below a threshold
 
 The hypotheses:
 
@@ -1006,7 +1012,7 @@ difference is smaller than a specified boundary.
 
 ---
 
-# Manual Wald test against a threshold
+## Manual Wald test against a threshold
 
 A simple large-sample Wald statistic for:
 
@@ -1102,11 +1108,11 @@ statistic up to numerical precision.
 
 ---
 
-# Equality, superiority, non-inferiority and equivalence
+## Equality, superiority, non-inferiority and equivalence
 
 These questions should not be confused.
 
-## Equality test
+### Equality test
 
 \[
 H_0:p_1-p_2=0
@@ -1116,7 +1122,7 @@ H_0:p_1-p_2=0
 H_1:p_1-p_2\neq0
 \]
 
-## Superiority test
+### Superiority test
 
 \[
 H_0:p_1-p_2\leq\delta
@@ -1126,7 +1132,7 @@ H_0:p_1-p_2\leq\delta
 H_1:p_1-p_2>\delta
 \]
 
-## Non-inferiority test
+### Non-inferiority test
 
 If a decrease of at most \(\delta\) is acceptable:
 
@@ -1138,7 +1144,7 @@ H_0:p_1-p_2\leq-\delta
 H_1:p_1-p_2>-\delta
 \]
 
-## Equivalence test
+### Equivalence test
 
 For an equivalence region:
 
@@ -1171,7 +1177,7 @@ currently labels the API as experimental. :contentReference[oaicite:2]{index=2}
 
 ---
 
-# Confidence interval for the difference
+## Confidence interval for the difference
 
 The hypothesis test should be accompanied by an interval for:
 
@@ -1262,7 +1268,7 @@ between two independent proportions. :contentReference[oaicite:3]{index=3}
 
 ---
 
-# Statistical significance versus practical significance
+## Statistical significance versus practical significance
 
 The equality test asks whether the difference is distinguishable from
 zero.
@@ -1289,11 +1295,11 @@ also support the conclusion.
 
 ---
 
-# Effect size
+## Effect size
 
 Useful measures include:
 
-## Risk difference
+### Risk difference
 
 \[
 RD=p_1-p_2
@@ -1307,7 +1313,7 @@ RD\approx0.0645
 
 or **6.45 percentage points**.
 
-## Relative risk
+### Relative risk
 
 \[
 RR=\frac{p_1}{p_2}
@@ -1321,7 +1327,7 @@ relative_risk = (
 print(relative_risk)
 ```
 
-## Odds ratio
+### Odds ratio
 
 \[
 OR
@@ -1352,7 +1358,7 @@ because it retains the original probability scale.
 
 ---
 
-# Complete reusable implementation
+## Complete reusable implementation
 
 ```python
 from statsmodels.stats.proportion import (
@@ -1454,7 +1460,7 @@ results = compare_two_proportions(
 
 ---
 
-# Reporting template
+## Reporting template
 
 For an equality test:
 
@@ -1484,9 +1490,9 @@ Always state:
 
 ---
 
-# Common mistakes
+## Common mistakes
 
-## Assuming equal sample sizes are required
+### Assuming equal sample sizes are required
 
 The sample sizes may differ.
 
@@ -1506,7 +1512,7 @@ and account for the precision contributed by each group.
 
 ---
 
-## Using the pooled equality formula for a non-zero margin
+### Using the pooled equality formula for a non-zero margin
 
 The familiar pooled formula is derived under:
 
@@ -1526,7 +1532,7 @@ and document whether it is a Wald, score or another test.
 
 ---
 
-## Comparing different statistical methods as if they were identical
+### Comparing different statistical methods as if they were identical
 
 A Wald test, score test and continuity-corrected test may produce
 different results.
@@ -1535,7 +1541,7 @@ The implementation should explicitly state the chosen method.
 
 ---
 
-## Confusing the direction of the hypotheses
+### Confusing the direction of the hypotheses
 
 To demonstrate that the difference exceeds \(\delta\):
 
@@ -1554,13 +1560,13 @@ threshold.
 
 ---
 
-## Reporting percentages without denominators
+### Reporting percentages without denominators
 
 Always report both successes and total observations.
 
 ---
 
-## Confusing percentage points and relative percentages
+### Confusing percentage points and relative percentages
 
 An increase from 63.0% to 69.45% is:
 
@@ -1571,7 +1577,7 @@ These are not interchangeable.
 
 ---
 
-# Comparison with related methods
+## Comparison with related methods
 
 | Situation | Recommended method |
 |-----------|-------------------|
@@ -1586,7 +1592,7 @@ These are not interchangeable.
 
 ---
 
-# Final decision rule
+## Final decision rule
 
 Use a two-sample test for independent proportions when:
 
@@ -1603,7 +1609,7 @@ operationally justified margin has been specified in advance.
 
 ---
 
-# Related methods
+## Related methods
 
 - One-proportion z-test
 - Fisher's exact test
@@ -1614,7 +1620,7 @@ operationally justified margin has been specified in advance.
 
 ---
 
-# References
+## References
 
 - Agresti, A. (2019). *An Introduction to Categorical Data Analysis*
   (3rd ed.). Wiley.
@@ -1626,3 +1632,7 @@ operationally justified margin has been specified in advance.
   *statsmodels.stats.proportion.test_proportions_2indep*.
 - Statsmodels Developers.
   *statsmodels.stats.proportion.confint_proportions_2indep*.
+
+---
+
+[**← Back to statistical method navigator**](../index.md)

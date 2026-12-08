@@ -1,3 +1,5 @@
+[**← Back to statistical method navigator**](../index.md)
+
 # Welch's t-test
 
 **Level:** Beginner  
@@ -5,8 +7,6 @@
 **Outcome variable:** Numerical  
 **Group structure:** Two independent groups  
 **Primary estimand:** Difference between two population means  
-
-[← Return to the statistical test navigator](../index.md)
 
 ---
 
@@ -719,9 +719,11 @@ Replace the numbers with the actual results from the analysis.
 
 ## Navigation
 
-[← Return to the statistical test navigator](../index.md)
-
 Continue with:
 
-- Mann–Whitney U test *(coming soon)* 
+- Mann–Whitney U test *(coming soon)*
 - [Paired t-test →](paired-t-test.md)
+
+---
+
+[**← Back to statistical method navigator**](../index.md)
